@@ -7,6 +7,9 @@ import { describe, expect, it, vi } from "vitest";
 // Mocks
 // ---------------------------------------------------------------------------
 
+/** The API key of every client the plugin creates, in order. */
+const { clientKeys } = vi.hoisted(() => ({ clientKeys: [] as string[] }));
+
 vi.mock("@feednest/sdk", () => {
   class MockFeedNestError extends Error {
     readonly code: string;
@@ -155,7 +158,8 @@ vi.mock("@feednest/sdk", () => {
   };
 
   class MockFeedNestClient {
-    constructor(_opts: { apiKey: string }) {
+    constructor(opts: { apiKey: string }) {
+      clientKeys.push(opts.apiKey);
       Object.assign(this, mockMethods);
     }
   }
@@ -181,11 +185,13 @@ type RegisteredTool = {
   optional: boolean;
 };
 
+/** An OpenClaw plugin API, with the key where OpenClaw puts it. */
 function createMockApi() {
   const registered: RegisteredTool[] = [];
   return {
     api: {
-      config: { apiKey: "fn_live_test1234test1234test1234tt" },
+      config: { plugins: { entries: {} } },
+      pluginConfig: { apiKey: "fn_live_test1234test1234test1234tt" },
       registerTool: (
         spec: Omit<RegisteredTool, "optional">,
         opts?: { optional: boolean }
@@ -228,6 +234,56 @@ describe("OpenClaw Plugin", () => {
       const { api, registered } = createMockApi();
       register(api as never);
       expect(registered.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe("API key", () => {
+    // OpenClaw hands a plugin its own config (plugins.entries.<id>.config) as
+    // api.pluginConfig; api.config is the whole OpenClaw config
+    const PLUGIN_KEY = "fn_live_plugin00plugin00plugin00pp";
+    const LEGACY_KEY = "fn_live_legacy00legacy00legacy00ll";
+
+    it("reads the key from the plugin's own config", async () => {
+      const register = await loadPlugin();
+      const registerTool = vi.fn();
+      clientKeys.length = 0;
+      register({
+        config: { plugins: { entries: {} } },
+        pluginConfig: { apiKey: PLUGIN_KEY },
+        registerTool,
+      } as never);
+      expect(clientKeys).toEqual([PLUGIN_KEY]);
+      expect(registerTool).toHaveBeenCalledTimes(26);
+    });
+
+    it("does not look for the key at the top of the whole config, as 0.1.5 did", async () => {
+      // OpenClaw's root config takes no apiKey, so a key there is never the
+      // user's: only the plugin's own config counts
+      const register = await loadPlugin();
+      const registerTool = vi.fn();
+      clientKeys.length = 0;
+      expect(() =>
+        register({
+          config: { apiKey: LEGACY_KEY },
+          pluginConfig: {},
+          registerTool,
+        } as never)
+      ).toThrow("plugins.entries.feednest.config.apiKey");
+      expect(clientKeys).toEqual([]);
+      expect(registerTool).not.toHaveBeenCalled();
+    });
+
+    it("says where the key goes when the plugin's config has none", async () => {
+      const register = await loadPlugin();
+      const registerTool = vi.fn();
+      expect(() =>
+        register({
+          config: { plugins: { entries: { feednest: {} } } },
+          pluginConfig: { apiKey: "" },
+          registerTool,
+        } as never)
+      ).toThrow("plugins.entries.feednest.config.apiKey");
+      expect(registerTool).not.toHaveBeenCalled();
     });
   });
 
@@ -600,6 +656,35 @@ describe("OpenClaw Plugin", () => {
       const { version } = read("package.json");
       expect(read("openclaw.plugin.json").version).toBe(version);
       expect(read("clawhub.json").version).toBe(version);
+    });
+
+    it("names the OpenClaw versions ClawHub asks of a code plugin", () => {
+      // ClawHub refuses to publish a code plugin without openclaw.compat
+      // .pluginApi and openclaw.build.openclawVersion in package.json
+      const { openclaw } = JSON.parse(
+        readFileSync(resolve(import.meta.dirname, "../../package.json"), "utf-8")
+      );
+      expect(openclaw.extensions).toEqual(["./dist/index.js"]);
+      expect(openclaw.compat.pluginApi).toMatch(/^>=\d{4}\.\d{1,2}\.\d+$/);
+      expect(openclaw.build.openclawVersion).toMatch(/^\d{4}\.\d{1,2}\.\d+$/);
+    });
+
+    it("declares in contracts.tools every tool it registers", async () => {
+      // OpenClaw refuses a registerTool call for a name contracts.tools does
+      // not list; with no list at all, as in 0.1.5, every call fails with
+      // "plugin must declare contracts.tools before registering agent tools"
+      const manifest = JSON.parse(
+        readFileSync(
+          resolve(import.meta.dirname, "../../openclaw.plugin.json"),
+          "utf-8"
+        )
+      );
+      const register = await loadPlugin();
+      const { api, registered } = createMockApi();
+      register(api as never);
+      expect([...manifest.contracts.tools].sort()).toEqual(
+        registered.map((t) => t.name).sort()
+      );
     });
 
     it("gives every skill it lists the name and description OpenClaw requires", () => {

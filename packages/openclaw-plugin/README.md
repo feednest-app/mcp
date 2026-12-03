@@ -14,25 +14,41 @@ OpenClaw plugin for [FeedNest](https://feednest.com): the news reader your AI ca
 openclaw plugins install @feednest/openclaw
 ```
 
+This installs the plugin from ClawHub. To install it from npm instead:
+
+```bash
+openclaw plugins install npm:@feednest/openclaw
+```
+
 ## Configuration
 
-Add your API key to your OpenClaw config:
+Add your API key to the plugin's entry in your OpenClaw config:
 
 ```json5
 {
   plugins: {
-    feednest: {
-      apiKey: "fn_live_..."
+    entries: {
+      feednest: {
+        config: {
+          apiKey: "fn_live_..."
+        }
+      }
     }
   }
 }
 ```
 
+Works with OpenClaw 2026.10.34 and later.
+
 ## Tools
 
-All tools use the `feednest_` prefix. Read-only tools are enabled by default; write/AI tools are optional and require explicit allowlisting.
+All tools use the `feednest_` prefix. The reading tools are required; the writing and audio tools are optional. Which ones an agent can use depends on its tool profile (`tools.profile`):
 
-### Reading (always enabled)
+- `full`, the profile OpenClaw's setup picks: every FeedNest tool, the optional ones included.
+- No profile set: the reading tools. Add the others as shown in [Enabling tools](#enabling-tools).
+- `minimal`, `coding` or `messaging`: no FeedNest tool until you add them as shown in [Enabling tools](#enabling-tools).
+
+### Reading
 
 | Tool | Description |
 |------|-------------|
@@ -48,7 +64,7 @@ All tools use the `feednest_` prefix. Read-only tools are enabled by default; wr
 | `feednest_get_output_feeds` | List public RSS output feeds |
 | `feednest_get_stats` | Reading statistics (streak, time, unread count) |
 
-### Writing (optional — requires allowlisting)
+### Writing (optional)
 
 | Tool | Description |
 |------|-------------|
@@ -67,34 +83,30 @@ All tools use the `feednest_` prefix. Read-only tools are enabled by default; wr
 | `feednest_add_note` | Add or update a note |
 | `feednest_delete_note` | Delete a note |
 
-### AI (optional — requires allowlisting)
+### AI (optional)
 
 | Tool | Description |
 |------|-------------|
 | `feednest_text_to_speech` | Generate audio from an article |
 
-### Enabling optional tools
+### Enabling tools
 
-Add tool names or the plugin ID to your agent's `allow` list:
+Add the plugin ID, or single tool names, to `tools.alsoAllow` in your OpenClaw config:
 
 ```json5
 {
-  agents: {
-    list: [{
-      id: "main",
-      tools: {
-        allow: [
-          "feednest",                    // all feednest tools
-          // or individually:
-          "feednest_mark_as_read",
-          "feednest_save_article",
-          "feednest_text_to_speech",
-        ]
-      }
-    }]
-  }
+  tools: {
+    alsoAllow: [
+      "feednest", // every FeedNest tool
+      // or one at a time:
+      // "feednest_save_article",
+      // "feednest_text_to_speech",
+    ],
+  },
 }
 ```
+
+For one agent only, put the same list in `agents.entries.<agent id>.tools.alsoAllow`. If that place already has an `allow` list, add the names to `allow` instead: OpenClaw refuses `allow` and `alsoAllow` side by side. Keep in mind that `allow` alone is the whole list of tools the agent may use.
 
 ## Example Prompts
 
@@ -108,10 +120,11 @@ Add tool names or the plugin ID to your agent's `allow` list:
 
 | Error | Solution |
 |-------|----------|
-| "API key is required" | Add `apiKey` to your OpenClaw feednest plugin config |
+| "API key is required" | Add `apiKey` under `plugins.entries.feednest.config` in your OpenClaw config |
 | "Authentication failed" | Check that your API key is valid and starts with `fn_live_` |
 | "This feature requires a FeedNest Pro subscription" | Upgrade to Pro at [feednest.com](https://www.feednest.com/#pricing) |
-| "Too many requests" | Wait a moment — rate limit is 1,000 requests/hour |
+| "Too many requests" | Wait a moment: the limit is 1,000 requests an hour |
+| The agent sees no FeedNest tools | Check its tool profile and add `feednest` to `tools.alsoAllow` (see [Enabling tools](#enabling-tools)) |
 
 ## Links
 
