@@ -662,7 +662,10 @@ describe("OpenClaw Plugin", () => {
       // ClawHub refuses to publish a code plugin without openclaw.compat
       // .pluginApi and openclaw.build.openclawVersion in package.json
       const { openclaw } = JSON.parse(
-        readFileSync(resolve(import.meta.dirname, "../../package.json"), "utf-8")
+        readFileSync(
+          resolve(import.meta.dirname, "../../package.json"),
+          "utf-8"
+        )
       );
       expect(openclaw.extensions).toEqual(["./dist/index.js"]);
       expect(openclaw.compat.pluginApi).toMatch(/^>=\d{4}\.\d{1,2}\.\d+$/);
