@@ -10,8 +10,6 @@
   the plugin's text has commands, web addresses or links, and it held 0.2.0
   back for that. The setup steps and the links are in the repository's
   README.
-- The icon moved to `.claude-plugin/icon.png`, where the directory looks for
-  it.
 
 ## 0.2.0
 
