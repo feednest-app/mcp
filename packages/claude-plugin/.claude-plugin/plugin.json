@@ -12,7 +12,7 @@
   "license": "MIT",
   "keywords": ["news", "rss", "feeds"],
   "displayName": "FeedNest",
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/logo.png",
   "documentationUrl": "https://docs.feednest.com/connect/claude",
   "supportUrl": "https://www.feednest.com/contact",
   "privacyPolicyUrl": "https://www.feednest.com/privacy",
