@@ -106,7 +106,9 @@ The [Claude plugin](./packages/claude-plugin) brings the FeedNest server, a skil
 /plugin install feednest@feednest
 ```
 
-Then run `/mcp`, pick **feednest** and sign in.
+Then run `/mcp`, pick **feednest** and sign in: your browser opens the FeedNest sign-in and consent screen. From a terminal, `claude plugin install feednest --marketplace feednest-app/mcp` does both steps at once.
+
+In Cowork and Claude chat, add FeedNest from Claude's plugin directory, or open **Customize → Plugins → Add → Add marketplace**, enter `https://github.com/feednest-app/mcp` and install **FeedNest**. Then connect FeedNest from the plugin's **Connectors** tab.
 
 #### Claude Code with an API key
 
@@ -486,6 +488,8 @@ npm run pack:codex-plugin   # ZIP of the Codex plugin for platform.openai.com/pl
 - [FeedNest](https://www.feednest.com) - the app
 - [Documentation](https://docs.feednest.com) - full docs with setup guides per platform
 - [Integrations](https://www.feednest.com/integrations) - see all AI integrations
+- [Privacy policy](https://www.feednest.com/privacy) and [terms](https://www.feednest.com/terms)
+- [Support](https://www.feednest.com/contact)
 
 ## License
 

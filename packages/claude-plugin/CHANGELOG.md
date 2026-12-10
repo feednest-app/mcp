@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1
+
+### Changed
+
+- The skill and the briefing command name the FeedNest web app instead of
+  web addresses, and the README describes the plugin without setup commands
+  or links. Claude's plugin directory does not take an update by itself when
+  the plugin's text has commands, web addresses or links, and it held 0.2.0
+  back for that. The setup steps and the links are in the repository's
+  README.
+- The icon moved to `.claude-plugin/icon.png`, where the directory looks for
+  it.
+
 ## 0.2.0
 
 ### Added

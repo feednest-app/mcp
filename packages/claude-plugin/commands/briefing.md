@@ -16,6 +16,6 @@ Use only the FeedNest tools and the articles they return, never the open web.
 4. If you got 100 articles, there may be more: say so, and offer to continue with the next page (`before_published_at` and `before_id` of the last article).
 5. End by offering to read any story in full, or to mark the articles you covered as read. Ask before marking anything as read.
 
-If nothing is unread, say so and offer the latest articles instead. If FeedNest says I follow no sources yet, point me to feednest.com to add some.
+If nothing is unread, say so and offer the latest articles instead. If FeedNest says I follow no sources yet, tell me to add some in the FeedNest web app.
 
 Write the briefing in the language I have been using in this conversation, or in English if there is none.

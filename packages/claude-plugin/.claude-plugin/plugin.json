@@ -1,6 +1,6 @@
 {
   "name": "feednest",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Read, search and annotate the news from the sources you follow in FeedNest.",
   "author": {
     "name": "Luca Iaconelli",
@@ -12,7 +12,7 @@
   "license": "MIT",
   "keywords": ["news", "rss", "feeds"],
   "displayName": "FeedNest",
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.feednest.com/connect/claude",
   "supportUrl": "https://www.feednest.com/contact",
   "privacyPolicyUrl": "https://www.feednest.com/privacy",

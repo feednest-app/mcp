@@ -11,7 +11,7 @@ FeedNest aggregates websites, podcasts, YouTube channels, and Google News into o
 
 ## Requirements
 
-This skill uses the FeedNest MCP server at `https://mcp.feednest.com`. The user signs in with their [FeedNest](https://www.feednest.com) account when the plugin connects, so no API key is needed.
+This skill uses the FeedNest MCP server that comes with the plugin. The user signs in with their FeedNest account when the plugin connects, so no API key is needed.
 
 What each FeedNest plan allows:
 
@@ -38,7 +38,7 @@ When a tool answers that something is not included in the user's plan, say so pl
 | "Articles with notes" | `get_articles` | `view: "noted"` |
 | "What did I read yesterday?" | `get_recently_read` | `since: "<yesterday ISO>"` (Pro) |
 | "Full article content" | `get_article` | `article_id`: if it reads in under a minute, the feed probably sent an excerpt |
-| "Load full content from URL" | `extract_article` | `article_id`, only when the content is truncated |
+| "Load the full article" | `extract_article` | `article_id`, only when the content is truncated |
 
 ### Managing Read Status
 
@@ -54,7 +54,7 @@ When a tool answers that something is not included in the user's plan, say so pl
 |--------|------|
 | "Save this article" | `save_article` |
 | "Unsave this" | `unsave_article` |
-| "Save this URL" | `save_url` |
+| "Save this page" | `save_url` |
 | "Show saved articles" | `get_saved` |
 
 ### Highlights
@@ -113,7 +113,7 @@ These operations are **not available** through the plugin, so direct users to th
 - Create output feeds
 - Manage account settings or billing
 
-If asked, respond: *"This operation needs to be done on FeedNest web at feednest.com."*
+If asked, respond: *"This needs to be done in the FeedNest web app."*
 
 ## Conversation Examples
 
@@ -127,7 +127,7 @@ If asked, respond: *"This operation needs to be done on FeedNest web at feednest
 **Read an article (handle truncated RSS):**
 1. `get_article` to get the content
 2. If the reading time is under a minute, the RSS feed probably truncated the content
-3. Call `extract_article` to fetch the full text from the original URL (Plus and Pro)
+3. Call `extract_article` to get the full text of the original article (Plus and Pro)
 4. Do NOT extract every article, only the truncated ones
 
 **Auto-tagging workflow (Plus and Pro):**

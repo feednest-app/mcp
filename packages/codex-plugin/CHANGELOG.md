@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- The skill, shared word for word with the Claude plugin, names the FeedNest
+  web app instead of web addresses (Claude plugin 0.2.1). The 0.2.2 uploaded
+  to the plugin directory is unchanged until the next upload.
+
 ## 0.2.2
 
 ### Changed
