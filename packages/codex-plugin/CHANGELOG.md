@@ -12,6 +12,8 @@
   installation stays for trying a change.
 - The skill, shared word for word with the Claude plugin, names the FeedNest
   web app instead of web addresses (Claude plugin 0.2.1).
+- `.mcp.json` declares the three sign-in addresses, which the plugin directory
+  now asks for. They are the ones the server already publishes.
 
 ## 0.2.2
 

@@ -7,6 +7,9 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://mcp.feednest.com/oauth/authorize",
+            "tokenUrl": "https://mcp.feednest.com/oauth/token",
+            "registrationUrl": "https://mcp.feednest.com/oauth/clients/register",
             "client": {
               "mode": "dcr"
             }
