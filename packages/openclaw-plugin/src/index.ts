@@ -43,8 +43,10 @@ interface ToolResult {
   content: Array<{ type: "text"; text: string }>;
 }
 
+/** The part of OpenClaw's plugin API this plugin uses. */
 interface PluginApi {
-  config: { apiKey?: string };
+  /** This plugin's own config, from `plugins.entries.feednest.config`. */
+  pluginConfig?: { apiKey?: unknown };
   registerTool: (spec: ToolSpec, opts?: { optional: boolean }) => void;
 }
 
@@ -427,11 +429,29 @@ const handlers: Record<
 /** Exported tool names for testing and verification. */
 export const TOOL_PREFIX = "feednest_";
 
+/**
+ * The API key, from the plugin's own config, where OpenClaw puts what
+ * `plugins.entries.feednest.config` holds. Up to 0.1.5 the plugin read
+ * `api.config`, which in OpenClaw is the whole config: its top level takes no
+ * `apiKey`, so the key was never found there.
+ */
+function readApiKey(api: PluginApi): string | undefined {
+  const value = api.pluginConfig?.apiKey;
+  return typeof value === "string" && value !== "" ? value : undefined;
+}
+
+/**
+ * Registers the FeedNest tools with OpenClaw: read tools as required, write
+ * and AI tools as optional, which an agent gets only when its tool profile or
+ * its allowlist selects them.
+ *
+ * @throws When no API key is set in the plugin's config.
+ */
 export default function register(api: PluginApi): void {
-  const apiKey = api.config.apiKey;
+  const apiKey = readApiKey(api);
   if (!apiKey) {
     throw new Error(
-      "FeedNest API key is required. Set it in your OpenClaw config: { apiKey: 'fn_live_...' }"
+      "FeedNest API key is required. Set it in your OpenClaw config, under plugins.entries.feednest.config.apiKey ('fn_live_...')."
     );
   }
 

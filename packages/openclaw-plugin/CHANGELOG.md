@@ -1,5 +1,54 @@
 # Changelog
 
+## 0.1.6
+
+### Fixed
+
+- The plugin finds the API key where OpenClaw keeps a plugin's settings,
+  `plugins.entries.feednest.config.apiKey`. Up to 0.1.5 it looked at the top
+  level of the OpenClaw config, which takes no `apiKey`, so it never found the
+  key and stopped at "FeedNest API key is required".
+- OpenClaw registers the 26 tools. `openclaw.plugin.json` lists them in
+  `contracts.tools`: OpenClaw refuses a tool the list does not name, and with
+  no list, as in 0.1.5, it refuses every one ("plugin must declare
+  contracts.tools before registering agent tools"). So even with the key found,
+  0.1.5 would have loaded no tools. A test keeps the list equal to the tools
+  the plugin registers.
+- The README shows the key under `plugins.entries.feednest.config` and turns
+  tools on with `tools.alsoAllow`: OpenClaw no longer accepts the old
+  `agents.list` example. It says which tools each tool profile gives an agent
+  (`full`, the profile OpenClaw's setup picks, gives all of them) and how to
+  install from npm (`npm:@feednest/openclaw`).
+
+Checked on OpenClaw 2026.12.1: installed from the packed archive with the key
+under `plugins.entries.feednest.config`, `openclaw plugins doctor` reports no
+error for 0.1.6, while 0.1.5 stops at "FeedNest API key is required".
+
+### Added
+
+- `openclaw.compat.pluginApi` (`>=2026.10.34`) and
+  `openclaw.build.openclawVersion` (`2026.12.1`) in `package.json`, which
+  ClawHub requires to publish a code plugin.
+
+## 0.1.5
+
+### Fixed
+
+- Tool calls reach FeedNest with the API key. The plugin now needs
+  `@feednest/sdk@^0.1.3`, which sends requests to `https://www.feednest.com`.
+  Earlier SDK versions sent them to `https://feednest.com`, whose redirect to
+  www drops the `Authorization` header, so tool calls failed with 401
+  `UNAUTHORIZED`.
+
+## 0.1.4
+
+### Changed
+
+- The package description, `openclaw.plugin.json`, `clawhub.json`, the README
+  and the opening of SKILL.md describe FeedNest with its slogan, "the news
+  reader your AI can read", and its definition, instead of "Your sources
+  inside your AI" and a comparison with other assistants.
+
 ## 0.1.3
 
 ### Fixed
