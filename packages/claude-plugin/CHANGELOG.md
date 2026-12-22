@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.2
+
+### Changed
+
+- The README and the skill open with what FeedNest is, "The news reader your
+  AI can read.", in the words the website uses. The tools, the commands and
+  the sign-in are the same.
+
 ## 0.2.1
 
 ### Changed

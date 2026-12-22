@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.2.3
 
 ### Changed
 
+- The listing, the README and the skill open with what FeedNest is, "The news
+  reader your AI can read.", in the words the website uses. They no longer
+  promise to spot trends before others do.
+- The README installs the plugin from the directory shared by ChatGPT and
+  Codex, where FeedNest has been listed since December 9, 2026. The local
+  installation stays for trying a change.
 - The skill, shared word for word with the Claude plugin, names the FeedNest
-  web app instead of web addresses (Claude plugin 0.2.1). The 0.2.2 uploaded
-  to the plugin directory is unchanged until the next upload.
+  web app instead of web addresses (Claude plugin 0.2.1).
 
 ## 0.2.2
 

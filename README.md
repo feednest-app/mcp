@@ -8,7 +8,6 @@ This MCP server gives any AI assistant - **ChatGPT**, **Codex**, **Claude**, **G
 
 <a href="https://www.feednest.com"><img src="https://img.shields.io/badge/feednest.com-Visit-orange?style=flat-square" alt="Website"></a>
 <a href="https://docs.feednest.com"><img src="https://img.shields.io/badge/docs-feednest.com-blue?style=flat-square" alt="Docs"></a>
-<a href="https://smithery.ai/servers/feednest/feednest"><img src="https://img.shields.io/badge/smithery-feednest-purple?style=flat-square" alt="Smithery"></a>
 
 ---
 
@@ -18,7 +17,7 @@ Just ask. Your AI handles the rest.
 
 - **Morning briefings** - Wake up to a summary of everything that happened overnight across your feeds
 - **Compare coverage** - See how different sources report the same story, side by side
-- **Spot trends early** - Your AI detects emerging patterns before they hit mainstream
+- **Spot recurring themes** - See which topics keep coming up across your sources
 - **Deep-dive any topic** - Get a comprehensive synthesis from every source you follow
 - **Track developing stories** - Follow a narrative as it evolves across all your feeds
 - **Instant search** - Find any article across all your sources in seconds
@@ -35,15 +34,18 @@ Just ask. Your AI handles the rest.
 
 ### ChatGPT
 
-#### Option A: Web UI (OAuth - recommended)
+#### Plugin directory (OAuth - recommended)
 
-1. Go to **Settings → Apps & Connectors → Advanced** and enable Developer Mode
-2. Go to **Settings → Apps → Create**. Name it **FeedNest** and set the URL to `https://mcp.feednest.com`
-3. ChatGPT will redirect you to FeedNest - log in and authorize
+FeedNest is listed in the plugin directory that ChatGPT and Codex share.
 
-No API key needed. ChatGPT handles the OAuth flow automatically.
+1. Open [FeedNest in ChatGPT's plugin directory](https://chatgpt.com/plugins/plugin_asdk_app_6aeb8b3f4bb0819182d16c4bef63d466), or search for **FeedNest** in the **Plugins** tab
+2. Install the plugin, log in to FeedNest, and authorize
 
-#### Option B: Responses API
+No API key needed. The [plugin](./packages/codex-plugin) also brings a skill that tells ChatGPT how to use the tools well.
+
+To add FeedNest by URL instead, on the ChatGPT plans that offer Developer Mode, create a connector with the URL `https://mcp.feednest.com`.
+
+#### Responses API
 
 Include FeedNest as an MCP tool in your API request:
 
@@ -58,11 +60,13 @@ Include FeedNest as an MCP tool in your API request:
 
 ### Codex
 
-#### Option A: Plugin (recommended)
+#### Plugin directory (OAuth - recommended)
 
-The plugin bundles skills, MCP config, and brand assets in one install. It is not in the Codex plugin directory yet, so install it from this repository: see [Local Installation](./packages/codex-plugin#local-installation) in the Codex plugin README.
+Codex uses the same plugin directory as ChatGPT. In the ChatGPT desktop app, open the **Plugins** tab, search for **FeedNest** and install it, or start from [FeedNest's page in the directory](https://chatgpt.com/plugins/plugin_asdk_app_6aeb8b3f4bb0819182d16c4bef63d466). Then log in to FeedNest and authorize: there is no API key to create.
 
-#### Option B: MCP in config.toml
+To install the plugin from this repository, see [Local Installation](./packages/codex-plugin#local-installation) in the plugin's README.
+
+#### MCP in config.toml
 
 Add to `~/.codex/config.toml`:
 

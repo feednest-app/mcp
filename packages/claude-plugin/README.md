@@ -1,8 +1,8 @@
 # FeedNest Plugin for Claude
 
-> Your sources. Not the whole web. Ask Claude about your feeds: it already knows.
+> The news reader your AI can read.
 
-**FeedNest** is a news reader built around the sources you choose: the blogs you trust, the publications you follow, the experts you believe in. This plugin connects Claude Code and Cowork to your FeedNest account, so Claude answers from your feeds instead of the open web.
+**FeedNest** is a news reader for the websites, blogs, podcasts and YouTube channels you choose. Claude can read it too, so you can ask it what's new in your sources. This plugin connects Claude Code and Cowork to your FeedNest account.
 
 It bundles:
 

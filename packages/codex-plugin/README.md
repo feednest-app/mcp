@@ -1,10 +1,8 @@
 # FeedNest Plugin for ChatGPT and Codex
 
-> Your sources. Not the whole web. Ask your AI about your feeds: it already knows.
+> The news reader your AI can read.
 
-ChatGPT searches the internet. Perplexity crawls billions of pages. When you ask about your industry, your interests, your world, they give you everything except what matters.
-
-**[FeedNest](https://www.feednest.com)** is different. Your AI works exclusively with the sources you choose: the blogs you trust, the publications you follow, the experts you believe in. No algorithmic noise. No black-box results. Intelligence grounded in your world.
+**[FeedNest](https://www.feednest.com)** is a news reader for the websites, blogs, podcasts and YouTube channels you choose. ChatGPT and Codex can read it too, so you can ask them what's new in your sources.
 
 This plugin gives ChatGPT and Codex direct access to your feeds, articles, highlights, notes, and tags through 25 tools.
 
@@ -20,9 +18,17 @@ A [FeedNest](https://www.feednest.com) account on any plan. You sign in with it 
 
 ## Installation
 
-FeedNest is not in the plugin directory shared by ChatGPT and Codex yet. Until it is, install the plugin locally in Codex.
+### Plugin Directory (recommended)
+
+FeedNest is listed in the plugin directory that ChatGPT and Codex share.
+
+1. Open [FeedNest in the directory](https://chatgpt.com/plugins/plugin_asdk_app_6aeb8b3f4bb0819182d16c4bef63d466), or search for **FeedNest** in the **Plugins** tab of ChatGPT
+2. Install the plugin, then sign in with your FeedNest account and allow access on the consent screen
+3. Start a new chat and ask what's new in your feeds
 
 ### Local Installation
+
+To run the plugin from this repository in Codex instead, for example to try a change before it is published, add it to a marketplace of your own.
 
 #### Option A: Repo-scoped
 
@@ -84,7 +90,7 @@ Add to `~/.agents/plugins/marketplace.json`:
 
 ## Signing In
 
-Nothing to configure. The plugin's MCP config (`.mcp.json`) points at `https://mcp.feednest.com` and uses OAuth with dynamic client registration: the first time the plugin connects, your browser opens the FeedNest sign-in and consent screen. If it does not open on its own in Codex, run:
+There is nothing to configure. The plugin's MCP config (`.mcp.json`) points at `https://mcp.feednest.com` and uses OAuth with dynamic client registration: the first time the plugin connects, your browser opens the FeedNest sign-in and consent screen. If it does not open on its own in Codex, run:
 
 ```bash
 codex mcp login feednest
@@ -94,7 +100,7 @@ codex mcp login feednest
 
 - **Morning briefings**: summarize everything that happened overnight across your feeds
 - **Compare coverage**: see how different sources report the same story
-- **Spot trends**: detect emerging patterns before they hit mainstream
+- **Spot recurring themes**: see which topics keep coming up across your sources
 - **Deep-dive any topic**: synthesize from every source you follow
 - **Track developing stories**: follow a narrative as it evolves
 - **Instant search**: find any article across all your sources
