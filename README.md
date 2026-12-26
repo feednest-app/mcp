@@ -4,7 +4,7 @@
 
 **[FeedNest](https://www.feednest.com)** is a news reader for the websites, blogs, podcasts and YouTube channels you choose. Claude, ChatGPT and other AI assistants can read it too, so you can ask them what's new in your sources.
 
-This MCP server gives any AI assistant - **ChatGPT**, **Codex**, **Claude**, **Gemini**, **Grok**, **Cursor**, **Windsurf**, **Cline**, **Le Chat**, and more - direct access to your feeds, articles, highlights, notes, and tags through natural language.
+This MCP server connects your AI assistant to your feeds, articles, highlights, notes and tags: **Claude**, **ChatGPT**, **Codex**, **Grok**, **Mistral Vibe**, **Grok Build**, **Devin Desktop**, **Antigravity CLI**, **Cline**, **n8n**, **Gemini CLI** and any other MCP client. In most of them you sign in with your FeedNest account, on every plan, with no API key to create.
 
 <a href="https://www.feednest.com"><img src="https://img.shields.io/badge/feednest.com-Visit-orange?style=flat-square" alt="Website"></a>
 <a href="https://docs.feednest.com"><img src="https://img.shields.io/badge/docs-feednest.com-blue?style=flat-square" alt="Docs"></a>
@@ -27,14 +27,36 @@ Just ask. Your AI handles the rest.
 
 ## Quick Start
 
-### Prerequisites
+All you need is a [FeedNest](https://www.feednest.com) account, on any plan, and the server's address:
 
-1. A [FeedNest](https://www.feednest.com) account. Apps that connect with OAuth (ChatGPT, Claude) work on every plan: on Free they can read your feeds and articles, up to 20 requests an hour; Plus and Pro also let them save, tag, highlight, take notes and mark articles as read.
-2. For clients set up with an API key: a key from **Settings → Developer API**, which needs a **Pro** subscription
+```
+https://mcp.feednest.com
+```
+
+Your assistant opens FeedNest in the browser: log in and allow access. The consent screen may note that the app registered automatically, which is normal when you started the sign-in yourself.
+
+On Free, your assistant can read your feeds and articles, up to 20 requests an hour. Plus and Pro also let it save, tag, highlight, take notes and mark articles as read. See [Plans](#plans).
+
+| App | Sign in with your account | API key (Pro) |
+|-----|---------------------------|---------------|
+| [ChatGPT](#chatgpt) | Yes | In the Responses API |
+| [Codex](#codex) | Yes | Yes |
+| [Claude](#claude) and Claude Code | Yes | Yes |
+| [Grok](#grok-xai) | Yes | In the xAI API |
+| [Mistral Vibe](#mistral-vibe-formerly-le-chat), formerly Le Chat | Yes | Yes |
+| [Grok Build](#grok-build-formerly-cursor), formerly Cursor | Yes | Yes |
+| [Devin Desktop](#devin-desktop-formerly-windsurf), formerly Windsurf | Yes | Yes |
+| [Antigravity CLI](#antigravity-cli) | Yes | Yes |
+| [Cline](#cline) | Yes | Yes |
+| [n8n](#n8n) | Yes | Yes |
+| [Gemini CLI](#gemini-cli) | No | Yes |
+| [Any other MCP client](#any-other-mcp-client) | If it supports OAuth | Yes |
+
+The full guides, with troubleshooting, are on [docs.feednest.com](https://docs.feednest.com).
 
 ### ChatGPT
 
-#### Plugin directory (OAuth - recommended)
+#### Plugin directory (recommended)
 
 FeedNest is listed in the plugin directory that ChatGPT and Codex share.
 
@@ -60,15 +82,22 @@ Include FeedNest as an MCP tool in your API request:
 
 ### Codex
 
-#### Plugin directory (OAuth - recommended)
+#### Plugin directory (recommended)
 
 Codex uses the same plugin directory as ChatGPT. In the ChatGPT desktop app, open the **Plugins** tab, search for **FeedNest** and install it, or start from [FeedNest's page in the directory](https://chatgpt.com/plugins/plugin_asdk_app_6aeb8b3f4bb0819182d16c4bef63d466). Then log in to FeedNest and authorize: there is no API key to create.
 
 To install the plugin from this repository, see [Local Installation](./packages/codex-plugin#local-installation) in the plugin's README.
 
-#### MCP in config.toml
+#### Codex CLI
 
-Add to `~/.codex/config.toml`:
+```bash
+codex mcp add feednest --url https://mcp.feednest.com
+codex mcp login feednest
+```
+
+Your browser opens FeedNest: log in and allow access.
+
+To use an API key instead, add this to `~/.codex/config.toml` and set `FEEDNEST_API_KEY` in your shell:
 
 ```toml
 [mcp_servers.feednest]
@@ -76,19 +105,9 @@ url = "https://mcp.feednest.com"
 bearer_token_env_var = "FEEDNEST_API_KEY"
 ```
 
-```bash
-export FEEDNEST_API_KEY="fn_live_YOUR_API_KEY"
-```
-
-Or via CLI:
-
-```bash
-codex mcp add feednest --transport http https://mcp.feednest.com
-```
-
 ### Claude
 
-#### Connectors directory (OAuth - recommended)
+#### Connectors directory (recommended)
 
 FeedNest is listed in Claude's connectors directory.
 
@@ -99,7 +118,7 @@ No API key needed, and the connector follows your Claude account to Claude Deskt
 
 To add it by URL instead, add a custom connector in **Customize → Connectors** with the URL `https://mcp.feednest.com` and leave OAuth Client ID and Secret empty.
 
-#### Claude Code and Cowork: plugin (OAuth - recommended)
+#### Claude Code and Cowork: plugin (recommended)
 
 The [Claude plugin](./packages/claude-plugin) brings the FeedNest server, a skill that tells Claude how to use the tools well, and four commands: `/feednest:briefing`, `/feednest:research`, `/feednest:compare` and `/feednest:weekly-review`. It signs in with OAuth, so it works on every FeedNest plan.
 
@@ -112,14 +131,20 @@ Then run `/mcp`, pick **feednest** and sign in: your browser opens the FeedNest 
 
 In Cowork and Claude chat, add FeedNest from Claude's plugin directory, or open **Customize → Plugins → Add → Add marketplace**, enter `https://github.com/feednest-app/mcp` and install **FeedNest**. Then connect FeedNest from the plugin's **Connectors** tab.
 
-#### Claude Code with an API key
+#### Claude Code without the plugin
 
 ```bash
-claude mcp add --transport http feednest https://mcp.feednest.com \
-  --header "Authorization: Bearer fn_live_YOUR_API_KEY"
+claude mcp add --transport http --scope user feednest https://mcp.feednest.com
 ```
 
-Add `-s user` for global access across all projects. API keys need FeedNest Pro.
+Then run `/mcp`, pick **feednest** and sign in, or run `claude mcp login feednest` in a terminal. `--scope user` makes FeedNest available in all your projects.
+
+For scripts that run unattended, pass an API key:
+
+```bash
+claude mcp add --transport http --scope user feednest https://mcp.feednest.com \
+  --header "Authorization: Bearer fn_live_YOUR_API_KEY"
+```
 
 #### Claude Desktop config file (requires bridge)
 
@@ -145,74 +170,135 @@ The directory connector above already works in Claude Desktop. To configure Feed
 
 Config path: `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS), `%APPDATA%\Claude\claude_desktop_config.json` (Windows), or `~/.config/Claude/claude_desktop_config.json` (Linux).
 
-### Cursor
+### Grok (xAI)
 
-Add to `.cursor/mcp.json` in your project (or `~/.cursor/mcp.json` for global):
+#### grok.com and the Grok apps
+
+1. Go to [grok.com/connectors](https://grok.com/connectors), scroll to the end of the list and click **Add a custom connector**
+2. Set **Name** to `FeedNest` and **Server URL** to `https://mcp.feednest.com`, leave **Headers** empty and click **Add MCP**
+3. Log in to FeedNest and allow access
+
+On Grok Business and Enterprise, a team admin first adds the connector in the cloud console.
+
+#### xAI API
+
+For your own code, with a FeedNest API key:
+
+```bash
+curl https://api.grok.com/v1/responses \
+  -H "Authorization: Bearer $XAI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "grok-4.7",
+    "tools": [{
+      "type": "mcp",
+      "server_url": "https://mcp.feednest.com",
+      "server_label": "feednest",
+      "authorization": "Bearer fn_live_YOUR_API_KEY"
+    }],
+    "input": "What are my unread articles?"
+  }'
+```
+
+### Mistral Vibe (formerly Le Chat)
+
+1. In [Vibe](https://chat.mistral.ai), open **Context → Connectors** in the sidebar
+2. Click **New connector → Add custom connector**. Set **Server** to `https://mcp.feednest.com` and **Title** to `FeedNest`, and leave **Authentication Method** on **OAuth2.1**
+3. Click **Add connector**, log in to FeedNest and allow access
+
+To use an API key instead, set **Authentication Method** to **Custom**, **Header name** to `Authorization` and the value to `Bearer fn_live_YOUR_API_KEY`.
+
+### Grok Build (formerly Cursor)
+
+Add to `~/.cursor/mcp.json` for every project, or `.cursor/mcp.json` for one project. The files keep the name they had in Cursor.
+
+```json
+{
+  "mcpServers": {
+    "feednest": {
+      "url": "https://mcp.feednest.com"
+    }
+  }
+}
+```
+
+Then open **Customize → MCPs** and click **Sign In** next to FeedNest.
+
+In the terminal, run `grok mcp add --transport http feednest https://mcp.feednest.com`, start `grok`, type `/mcps`, select feednest and press `i` to sign in.
+
+> **Note:** Do not add a `"type"` field: Grok Build detects the transport from `"url"`.
+
+### Devin Desktop (formerly Windsurf)
+
+Add to `~/.config/devin/mcp_config.json` (macOS and Linux) or `%APPDATA%\devin\mcp_config.json` (Windows):
 
 ```json
 {
   "mcpServers": {
     "feednest": {
       "url": "https://mcp.feednest.com",
-      "headers": {
-        "Authorization": "Bearer fn_live_YOUR_API_KEY"
-      }
+      "transport": "http"
     }
   }
 }
 ```
 
-> **Tip:** Cursor supports env var interpolation: `"Bearer ${env:FEEDNEST_API_KEY}"`. Do **not** add a `"type"` field - Cursor auto-detects from the `"url"` key.
+Then open **Customizations → MCPs**, pick **This computer**, click **Refresh**, open **feednest** and click **Connect**.
 
-### Le Chat (Mistral)
+In the terminal, `devin mcp add -s user feednest https://mcp.feednest.com` adds FeedNest and opens the sign-in.
 
-Available on all plans, including the free tier.
+### Antigravity CLI
 
-1. Go to **Sidebar → Intelligence → Connectors**
-2. Click **+ Add Connector → Custom MCP Connector**
-3. Set **Name** to `FeedNest`, **Server URL** to `https://mcp.feednest.com`
-4. Set **Auth type** to `API Token Authentication`, **Authorization** to `Bearer fn_live_YOUR_API_KEY`
-
-### Windsurf
-
-Add to `~/.codeium/windsurf/mcp_config.json`:
+Add to `~/.gemini/config/mcp_config.json` for every project, or `.agents/mcp_config.json` for one project:
 
 ```json
 {
   "mcpServers": {
     "feednest": {
-      "serverUrl": "https://mcp.feednest.com",
-      "headers": {
-        "Authorization": "Bearer fn_live_YOUR_API_KEY"
-      }
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://mcp.feednest.com"]
     }
   }
 }
 ```
 
-> **Important:** Windsurf uses `"serverUrl"` (not `"url"`). Using the wrong key causes a silent failure.
+Restart Antigravity CLI and sign in when your browser opens FeedNest. The consent screen names the app **MCP CLI Proxy**, which is the [mcp-remote](https://github.com/geelen/mcp-remote) bridge.
 
 ### Cline
 
-In VS Code, open Cline extension settings → MCP Servers configuration (JSON):
+1. In the Cline panel, click **MCP Servers**, then open the **Remote Servers** tab
+2. Set **Server Name** to `feednest`, **Server URL** to `https://mcp.feednest.com` and **Transport Type** to **Streamable HTTP**, then click **Add Server**
+3. Log in to FeedNest and allow access
+
+The same server in Cline's settings file:
 
 ```json
 {
   "mcpServers": {
     "feednest": {
       "type": "streamableHttp",
-      "url": "https://mcp.feednest.com",
-      "headers": {
-        "Authorization": "Bearer fn_live_YOUR_API_KEY"
-      }
+      "url": "https://mcp.feednest.com"
     }
   }
 }
 ```
 
-> **Critical:** The `"type": "streamableHttp"` field is **mandatory** for Cline. Without it, custom headers may fail silently and authentication won't work.
+> **Important:** Keep `"type": "streamableHttp"`. Without it Cline uses the older SSE transport, and neither the sign-in nor an API key works.
+
+In the Cline CLI, run `cline mcp add feednest https://mcp.feednest.com --transport http`, then `cline mcp` and choose **Authorize OAuth** for feednest.
+
+### n8n
+
+1. On your **AI Agent** node, click the **+** under **Tool** and add an **MCP Client Tool** node
+2. Set **Endpoint** to `https://mcp.feednest.com`, **Server Transport** to **HTTP Streamable** and **Authentication** to **MCP OAuth2**
+3. Create the credential: turn on **Register Client Automatically**, set **Server URL** to `https://mcp.feednest.com`, leave **Resource URL** empty and click **Connect**
+4. Log in to FeedNest and allow access
+
+To use an API key instead, set **Authentication** to **Bearer Auth** and paste the key as the token.
 
 ### Gemini CLI
+
+Gemini CLI takes an API key. Google moved free, Google AI Pro and Ultra accounts to [Antigravity CLI](#antigravity-cli), where you can sign in.
 
 Add to `~/.gemini/settings.json`:
 
@@ -229,51 +315,42 @@ Add to `~/.gemini/settings.json`:
 }
 ```
 
-> **Note:** Gemini CLI uses `"httpUrl"` (not `"url"`). The `"url"` field is reserved for SSE transport. CLI only - gemini.google.com does not support external MCP servers.
-
-### Grok (xAI)
-
-Available through the xAI API/SDK only, not from the grok.com chat UI.
-
-```bash
-curl https://api.x.ai/v1/responses \
-  -H "Authorization: Bearer $XAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "grok-3",
-    "tools": [{
-      "type": "mcp",
-      "server_url": "https://mcp.feednest.com",
-      "server_label": "feednest",
-      "authorization": "Bearer fn_live_YOUR_API_KEY"
-    }],
-    "input": "What are my unread articles?"
-  }'
-```
+> **Note:** Gemini CLI uses `"httpUrl"`, not `"url"`, which it reserves for the SSE transport.
 
 ### Any other MCP client
 
-Any client supporting Streamable HTTP can connect using:
-
-- **URL**: `https://mcp.feednest.com`
-- **Header**: `Authorization: Bearer fn_live_YOUR_API_KEY`
-
-For stdio-only clients, use the [mcp-remote](https://github.com/geelen/mcp-remote) bridge:
+Any client that supports Streamable HTTP can connect. If it can sign in to remote servers, the address is all it needs:
 
 ```json
 {
   "mcpServers": {
     "feednest": {
-      "command": "npx",
-      "args": [
-        "-y", "mcp-remote",
-        "https://mcp.feednest.com",
-        "--header", "Authorization:Bearer fn_live_YOUR_API_KEY"
-      ]
+      "url": "https://mcp.feednest.com"
     }
   }
 }
 ```
+
+If your client only runs local (stdio) servers, use the [mcp-remote](https://github.com/geelen/mcp-remote) bridge, which opens the sign-in for you. The configuration is the one shown for [Antigravity CLI](#antigravity-cli).
+
+### With an API key
+
+An API key suits scripts that run unattended, machines without a browser and clients that cannot sign in. It needs FeedNest Pro: create one in **Settings → Developer API**, then send it as a header with every request:
+
+```json
+{
+  "mcpServers": {
+    "feednest": {
+      "url": "https://mcp.feednest.com",
+      "headers": {
+        "Authorization": "Bearer fn_live_YOUR_API_KEY"
+      }
+    }
+  }
+}
+```
+
+In Grok Build, Devin Desktop and Cline, add the same `headers` to the configuration shown above. Antigravity CLI takes `"serverUrl"` in place of `"url"`.
 
 ---
 
@@ -391,27 +468,27 @@ Want me to summarize any of them?"
 
 ## Authentication
 
-### API Key (personal use)
+### Sign in with your account (OAuth 2.1)
 
-Generate a key from **Settings → Developer API** in the FeedNest dashboard. Keys start with `fn_live_` followed by 32 hex characters.
-
-```
-Authorization: Bearer fn_live_abc123...
-```
-
-### OAuth 2.1 (third-party apps)
-
-The server supports full OAuth 2.1 with PKCE. Discovery endpoint:
+The server supports OAuth 2.1 with PKCE, and clients register on their own. They find the sign-in from this address:
 
 ```
 https://mcp.feednest.com/.well-known/oauth-protected-resource
 ```
 
-ChatGPT and Claude.ai handle OAuth automatically - no API key needed for those.
+You can see the apps you connected, and disconnect them, in [Settings → Connected Apps](https://www.feednest.com/dashboard/settings/connected-apps).
+
+### API key (Pro)
+
+Create a key in **Settings → Developer API**. Keys start with `fn_live_` followed by 32 hex characters.
+
+```
+Authorization: Bearer fn_live_YOUR_API_KEY
+```
 
 ### Plans
 
-Apps that connect with OAuth work on every FeedNest plan. API keys need Pro.
+Signing in with your account works on every FeedNest plan. API keys need Pro.
 
 | | Free | Plus | Pro |
 |---|---|---|---|
@@ -448,10 +525,10 @@ A connected app picks up a plan change at its next token refresh, within an hour
 
 | Issue | Solution |
 |-------|----------|
-| "Bearer token required" | Check that the `Authorization` header is set correctly |
+| "Bearer token required" | Sign in again from your app. With an API key, check that the `Authorization` header is set correctly |
 | "Invalid API key format" | Key must start with `fn_live_` followed by 32 hex characters |
 | "Invalid or revoked API key" | Regenerate from Settings → Developer API |
-| "API access requires a Pro subscription" | API keys need Pro. Upgrade at [feednest.com](https://www.feednest.com/#pricing), or connect with OAuth, which works on every plan |
+| "API access requires a Pro subscription" | API keys need Pro. Upgrade at [feednest.com](https://www.feednest.com/#pricing), or sign in with your account instead, which works on every plan |
 | "...included in FeedNest Plus and Pro" | The account is on the Free plan, where apps can read feeds, articles, saved articles, tags and highlights but not change anything. After upgrading, reconnect FeedNest so the app gets the new plan. See [Plans](#plans) |
 | "Filtering by date is included in FeedNest Pro" | Date filters need Pro. Without them, articles still come newest first |
 | "...includes 20 requests an hour from AI assistants" | The Free plan's hourly allowance is used up. Try again after the wait the message gives |
@@ -467,10 +544,10 @@ This repository is a monorepo containing the client libraries and plugins for th
 
 | Package | npm | Description |
 |---------|-----|-------------|
-| [`@feednest/sdk`](./packages/sdk) | [![npm](https://img.shields.io/npm/v/@feednest/sdk?style=flat-square)](https://www.npmjs.com/package/@feednest/sdk) | TypeScript SDK — typed HTTP client for the FeedNest API v1 |
-| [`@feednest/openclaw`](./packages/openclaw-plugin) | [![npm](https://img.shields.io/npm/v/@feednest/openclaw?style=flat-square)](https://www.npmjs.com/package/@feednest/openclaw) | OpenClaw plugin — 26 agent tools for AI assistants |
-| [Codex plugin](./packages/codex-plugin) | — | Plugin for ChatGPT and Codex: skills and an MCP config that signs in with OAuth |
-| [Claude plugin](./packages/claude-plugin) | — | Plugin for Claude Code and Cowork: the MCP server with OAuth, the same skill, and four commands (briefing, research, compare, weekly review) |
+| [`@feednest/sdk`](./packages/sdk) | [![npm](https://img.shields.io/npm/v/@feednest/sdk?style=flat-square)](https://www.npmjs.com/package/@feednest/sdk) | TypeScript SDK: typed HTTP client for the FeedNest API v1 |
+| [`@feednest/openclaw`](./packages/openclaw-plugin) | [![npm](https://img.shields.io/npm/v/@feednest/openclaw?style=flat-square)](https://www.npmjs.com/package/@feednest/openclaw) | OpenClaw plugin: 26 agent tools for AI assistants |
+| [Codex plugin](./packages/codex-plugin) | - | Plugin for ChatGPT and Codex: skills and an MCP config that signs in with OAuth |
+| [Claude plugin](./packages/claude-plugin) | - | Plugin for Claude Code and Cowork: the MCP server with OAuth, the same skill, and four commands (briefing, research, compare, weekly review) |
 | [`@feednest/shared-tool-defs`](./packages/shared-tool-defs) | private | Shared Zod schemas and text formatters (bundled into the plugin) |
 
 ### Development
